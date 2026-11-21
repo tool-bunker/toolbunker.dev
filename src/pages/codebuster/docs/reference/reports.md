@@ -30,6 +30,25 @@ File/function length, duplicate blocks, JSON field mismatches, concentrated sign
 
 These seven formats are selected with `--format`. Format support varies for commands whose output is not a finding report; run `cb <command> --help` and reject unsupported formats rather than assuming a fallback.
 
+## Saving reports
+
+By default, reports go to stdout, so shell redirection remains supported:
+
+```sh
+cb summary --format json > code-buster.json
+```
+
+Use `--output <path>` to save the selected report format directly to a file:
+
+```sh
+mkdir -p reports
+cb review --format json --output reports/review.json --fail-on-issues
+```
+
+Relative output paths resolve from the invocation's working directory, not `--root`. The parent directory must already exist. Code Buster creates the file or replaces its existing contents, leaves stdout empty, and fails if creating, writing, or flushing the report fails. A completed report is saved before a nonzero exit caused by findings or a quality gate, so preserve it even when CI policy fails.
+
+This report sink applies to reporting commands and their supported formats. It does not redefine mutation-specific output destinations for baseline, configuration, or fix operations. Check `cb <command> --help` for the installed executable's supported options.
+
 ## Findings
 
 A finding includes a stable rule code, severity, path, one-based line range, message, confidence, rationale, remediation suggestion, related files, and a stable fingerprint where applicable. Consumers should key policy on rule codes and documented fields rather than parsing human messages.
