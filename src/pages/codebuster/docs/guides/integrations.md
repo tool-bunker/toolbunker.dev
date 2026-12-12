@@ -32,6 +32,26 @@ Upload SARIF to code-scanning systems. Use JUnit where CI understands test-style
 
 The repository contains `integrations/github/code-buster.yml` as a starting workflow. Compile or install a pinned `cb`, run the desired command, preserve its report artifact, and let explicit CI policy determine failure.
 
+Pin a release tag or immutable commit:
+
+```yaml
+- uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+  with:
+    fetch-depth: 0
+- name: Review with Code Buster
+  id: code-buster
+  uses: tool-bunker/code-buster@v1.0.0
+  with:
+    advisory: 'true'
+    fail-on-issues: 'true'
+- name: Preserve reports even when review fails
+  if: always() && steps.code-buster.outputs.report-directory != ''
+  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+  with:
+    name: code-buster-reports
+    path: ${{ steps.code-buster.outputs.report-directory }}
+```
+
 ## Gradle and Maven
 
 Use the supplied examples:

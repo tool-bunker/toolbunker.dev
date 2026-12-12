@@ -10,15 +10,13 @@ Install a native Code Buster release or build the canonical Rust CLI from
 source. Native packages do not require a Rust toolchain. The executable is
 named `cb`.
 
-> **Pre-1.0 software:** Code Buster is under heavy development. It can already
-> support local repository exploration and provide additional context to AI
-> coding agents, but behavior and findings may change before version 1.0.0. Do
-> not yet use it as a blocking quality gate in a production pipeline. Treat CI
-> and report integrations as evaluation or non-blocking visibility.
+Code Buster 1.0.0 is the first stable release. If you’re upgrading from 0.16.0,
+review the [migration notes](https://github.com/tool-bunker/code-buster/releases/tag/v1.0.0)
+for changes to baseline counts, advisory defaults and partial scans in CI.
 
 ## Homebrew
 
-On Apple Silicon macOS:
+On Apple Silicon macOS or x86-64 Linux:
 
 ```sh
 brew install tool-bunker/tap/code-buster
@@ -70,7 +68,7 @@ Get-Content .\install-code-buster.ps1
 With Rust 1.88 or newer installed, build and install the pinned release:
 
 ```sh
-cargo install code-buster --version 0.14.5 --locked
+cargo install code-buster --version '=1.0.0' --locked
 cb version
 ```
 

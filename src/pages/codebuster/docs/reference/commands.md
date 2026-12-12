@@ -28,7 +28,7 @@ the installed version.
 
 | Command | Purpose |
 | --- | --- |
-| `baseline` | Create, update, prune, or inspect a finding baseline |
+| `baseline` | Create, update, migrate, prune, or inspect a finding baseline |
 | `fix` | Preview or apply supported safe fixes |
 | `init [language] [path]` | Create minimal or language-aware repository configuration |
 | `doctor` | Diagnose setup, discovery, and processing |

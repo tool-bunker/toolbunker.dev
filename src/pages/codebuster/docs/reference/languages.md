@@ -37,7 +37,7 @@ Frameworks are detected independently from source languages. A framework profile
 | Framework | Languages | Detection | Rule coverage |
 | --- | --- | --- | --- |
 | Flutter | Dart | Flutter SDK dependencies in `pubspec.yaml` | Widget lifecycle, build behavior, layout, themes, and shared UI components |
-| React | JavaScript, TypeScript | `react` or `react-dom` dependencies in `package.json` | Repository classification; dedicated framework rules are not yet available |
+| React | JavaScript, TypeScript | `react` or `react-dom` dependencies in `package.json` | Async effects, conditional hooks, missing list keys and interval cleanup. The JavaScript and TypeScript HTML sink check also covers JSX. |
 
 `cb config explain` reports detected frameworks. `cb rules <rule>` reports a required framework when a rule belongs to a framework profile.
 

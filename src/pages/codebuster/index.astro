@@ -8,7 +8,7 @@ const softwareJsonLd = {
   name: "Code Buster",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS, Linux, Windows",
-  softwareVersion: "0.14.5",
+  softwareVersion: "1.0.0",
   description: "Local repository-aware static analysis for AI-assisted development.",
   url: "https://toolbunker.dev/codebuster/",
   downloadUrl: "https://toolbunker.dev/codebuster/docs/getting-started/installation",
@@ -115,10 +115,10 @@ const softwareJsonLd = {
               <div class="install-switcher">
                 <div class="install-bar">
                   <div class="install-tabs" role="tablist" aria-label="Installation method">
-                    <button id="install-tab-brew" type="button" role="tab" aria-selected="true" aria-controls="install-panel" tabindex="0" data-command="brew install tool-bunker/tap/code-buster" data-note="Native install for Apple Silicon macOS. Rust is not required.">Brew</button>
+                    <button id="install-tab-brew" type="button" role="tab" aria-selected="true" aria-controls="install-panel" tabindex="0" data-command="brew install tool-bunker/tap/code-buster" data-note="Native install for Apple Silicon macOS and x86-64 Linux.">Brew</button>
                     <button id="install-tab-curl" type="button" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-command="curl -fsSL https://toolbunker.dev/codebuster/install | sh" data-note="Native install for Apple Silicon macOS and x86-64 Linux.">Curl</button>
                     <button id="install-tab-powershell" type="button" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-command="irm https://toolbunker.dev/codebuster/install.ps1 | iex" data-note="Native install for x86-64 Windows PowerShell.">PowerShell</button>
-                    <button id="install-tab-cargo" type="button" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-command="cargo install code-buster --version 0.14.5 --locked" data-note="Build the pinned release with Rust 1.88 or newer.">Cargo</button>
+                    <button id="install-tab-cargo" type="button" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-command="cargo install code-buster --version '=1.0.0' --locked" data-note="Build the pinned release with Rust 1.88 or newer.">Cargo</button>
                   </div>
                   <a href="/codebuster/docs/getting-started/installation">All options</a>
                 </div>
@@ -126,9 +126,9 @@ const softwareJsonLd = {
                   <code tabindex="0">brew install tool-bunker/tap/code-buster</code>
                   <button type="button" class="copy-install" aria-label="Copy install command">Copy</button>
                 </div>
-                <p class="install-note">Native install for Apple Silicon macOS. Rust is not required.</p>
+                <p class="install-note">Native install for Apple Silicon macOS and x86-64 Linux.</p>
                 <ul class="release-meta">
-                  <li><a href="https://github.com/tool-bunker/code-buster/releases/tag/v0.14.5">Current release v0.14.5</a></li>
+                  <li><a href="https://github.com/tool-bunker/code-buster/releases/tag/v1.0.0">Current release v1.0.0</a></li>
                   <li><a href="https://github.com/tool-bunker/code-buster">Source</a></li>
                   <li><a href="https://github.com/tool-bunker/code-buster/blob/main/LICENSE">MIT license</a></li>
                   <li><a href="/codebuster/docs/project/security-releases">Security and releases</a></li>
@@ -146,21 +146,21 @@ const softwareJsonLd = {
     <section class="stats">
       <div class="wrap">
         <div class="stats-grid reveal">
-          <div class="stat"><strong>18<sup>*</sup></strong><span>Languages</span></div>
-          <div class="stat"><strong>480+</strong><span>Registered rules</span></div>
+          <div class="stat"><strong>19<sup>*</sup></strong><span>Languages</span></div>
+          <div class="stat"><strong>600+</strong><span>Registered rules</span></div>
           <div class="stat"><strong>7</strong><span>Report formats</span></div>
           <div class="stat"><strong>0</strong><span>Required cloud services</span></div>
         </div>
-        <p class="stats-footnote">* Code Buster recognizes 18 source languages. Analysis depth varies by language and rule family. <a href="/codebuster/docs/reference/languages">Review current support →</a></p>
+        <p class="stats-footnote">* Code Buster recognizes 19 source languages. Analysis depth varies by language and rule family. <a href="/codebuster/docs/reference/languages">Review current support →</a></p>
       </div>
     </section>
 
     <section class="notice">
       <div class="wrap">
         <div class="notice-box reveal">
-          <span class="notice-stamp">Case status: open</span>
-          <h2>Powerful today. Still evolving.</h2>
-          <p>Use Code Buster for local exploration, AI context, and reviewing changes before handoff. It complements compilers, linters, tests, and specialist security tools rather than replacing them. Until version 1.0.0, do not rely on it as a blocking quality gate in production pipelines.</p>
+          <span class="notice-stamp">Stable release</span>
+          <h2>What stays stable in 1.x?</h2>
+          <p>Code Buster 1.x keeps documented CLI options, configuration and report schemas compatible. Findings can change as detection improves. Review the differences on your repository before upgrading a blocking CI check.</p>
           <nav class="file-tabs" aria-label="Popular documentation">
             <a href="/codebuster/docs/getting-started/quickstart"><span>Quickstart</span><strong>Analyze a repository in minutes.</strong></a>
             <a href="/codebuster/docs/guides/configuration"><span>Configuration</span><strong>Shape analysis around your repository.</strong></a>
