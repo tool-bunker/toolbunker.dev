@@ -92,6 +92,24 @@ command-specific targets. Prefer `--format json` for automation. Use
 `--no-cache` for a one-off uncached run and `--fail-on-issues` when findings
 must control the process exit status.
 
+### Focus on one rule
+
+Use the exact rule ID from `cb rules` or a pattern ID defined in your
+configuration. For example, run `cb review --only rust-dbg-macro --advisory`
+to check for Rust debug output. With `--ingest-sarif`, use the imported
+finding’s full ID, such as `external:security-scanner:unsafe-call`.
+
+An unknown built-in or project rule ID exits with status 2 before writing a
+report. Check stderr for a suggested spelling. An imported rule can have
+zero matches even when its ID is valid.
+
+### Cached line counts
+
+Verbose JSON and NDJSON summaries and reviews reuse per-file code line counts
+when the path, language and source match. The counts cover only files selected
+for the current scan. Use `--no-cache` to measure them again without reading
+or updating the cache.
+
 ## Profile rule execution
 
 Run a complete, automatically uncached timing profile:

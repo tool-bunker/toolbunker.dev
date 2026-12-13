@@ -40,7 +40,7 @@ Pin a release tag or immutable commit:
     fetch-depth: 0
 - name: Review with Code Buster
   id: code-buster
-  uses: tool-bunker/code-buster@v1.0.0
+  uses: tool-bunker/code-buster@v1.0.1
   with:
     advisory: 'true'
     fail-on-issues: 'true'

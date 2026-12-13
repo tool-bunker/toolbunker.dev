@@ -68,7 +68,7 @@ Get-Content .\install-code-buster.ps1
 With Rust 1.88 or newer installed, build and install the pinned release:
 
 ```sh
-cargo install code-buster --version '=1.0.0' --locked
+cargo install code-buster --version '=1.0.1' --locked
 cb version
 ```
 

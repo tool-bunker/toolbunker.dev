@@ -30,6 +30,11 @@ Implementation depth and real-world validation are tracked separately. **High**,
 | CSS | Foundational | Needs more testing | Discovery plus targeted structural and style checks |
 | HTML | Foundational | Needs more testing | Discovery, embedded scripts, correctness, and style checks |
 
+Go dependency checks use top-level import declarations. Code Buster 1.0.1
+ignores import examples in comments and strings. A package import can trigger
+`production-imports-test-code` when only excluded implementations are available.
+In a mixed package, an import alone cannot show which helper the caller uses.
+
 ## Framework profiles
 
 Frameworks are detected independently from source languages. A framework profile reuses its language parser while adding framework-specific detection and rules. Flutter activates on top of Dart; it is not counted as a separate source language.
