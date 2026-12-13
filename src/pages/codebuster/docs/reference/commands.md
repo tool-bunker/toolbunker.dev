@@ -24,6 +24,32 @@ the installed version.
 | `quality` | Quality gates, scores, complexity, hotspots, and repository structure |
 | `rules` | List rules or explain one rule's rationale and remediation |
 
+### Dependency graphs
+
+Use `cb graph` or `cb graph --format json` to inspect dependency labels.
+For example, a Dart import can appear as `service.dart` even when the file
+lives at `lib/service.dart`.
+
+In Code Buster 1.0.2, text and JSON include conditional Dart imports,
+C++ system headers and `#import` directives, and JavaScript runtime imports
+such as `require('pkg')`. Dart directives no longer add a stray `;` target.
+CB skips exported string values, TypeScript type-only imports, and Python
+imports inside docstrings, functions, classes and `TYPE_CHECKING` blocks.
+
+In Python, `import first, second as alias` lists both module names.
+A statement such as `from pkg import (one, two)` lists `pkg` once, but
+CB checks both names for local dependencies. This can reveal cycles
+and change which files CB considers reachable.
+
+In Nim, `import lib/[one, two as alias]` lists `lib/one` and `lib/two`.
+The graph also includes `include` directives. Imports under `std/` and
+`pkg/` appear as labels without linking to similarly named local files.
+
+Use `cb graph --format mermaid` to see which files those labels resolve to
+in the selected source set. External and unresolved
+imports produce no arrows. If you configure architecture layers, the diagram
+shows dependencies between layers instead.
+
 ## Repository operations
 
 | Command | Purpose |

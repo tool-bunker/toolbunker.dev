@@ -45,7 +45,7 @@ mkdir -p reports
 cb review --format json --output reports/review.json --fail-on-issues
 ```
 
-Relative output paths resolve from the invocation's working directory, not `--root`. The parent directory must already exist. Code Buster creates the file or replaces its existing contents, leaves stdout empty, and fails if creating, writing, or flushing the report fails. A completed report is saved before a nonzero exit caused by findings or a quality gate, so preserve it even when CI policy fails.
+Relative output paths resolve from the invocation's working directory, not `--root`. The parent directory must already exist. Code Buster creates a regular file or replaces one from a temporary file in the same directory, rejects symbolic links at the destination, and leaves stdout empty. A completed report is saved before a nonzero exit caused by findings or a quality gate, so preserve it even when CI policy fails.
 
 This report sink applies to reporting commands and their supported formats. It does not redefine mutation-specific output destinations for baseline, configuration, or fix operations. Check `cb <command> --help` for the installed executable's supported options.
 
@@ -89,6 +89,12 @@ These are measurements of analyzed source, not the repository's total size. Use 
 
 The manifest records source and configuration identity, selected file counts, languages, coverage, and completion status. Processing diagnostics report recoverable and fatal analysis problems. Consumers must reject failed or untrustworthy runs rather than interpreting an absent finding as a clean result.
 
+In Git-scoped review, `manifest.changedBase` records the resolved base commit.
+A complete report can have zero selected files if the change scope contains no
+supported sources. That is not a full scan. An invalid base or failed Git scope
+returns an error instead of an empty report. `cb review --ci` returns a failure
+for partial analysis but still saves the report.
+
 ## Security interpretation
 
 Security hotspots are review prompts, not automatically confirmed vulnerabilities. Preserve the rule's security classification and confidence when forwarding findings to another system.
@@ -97,7 +103,7 @@ Security hotspots are review prompts, not automatically confirmed vulnerabilitie
 
 Machine envelopes are schema-versioned. Pin Code Buster in automation, reject unsupported schema versions, and review changes to the default compatibility contract before updating downstream snapshots.
 
-The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.0.1/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
+The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.0.2/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
 
 See the [1.x compatibility policy](https://github.com/tool-bunker/code-buster/blob/main/CONTRIBUTING.md#compatibility-policy-for-1x)
 for the CLI, rule ID, baseline, and report guarantees.
