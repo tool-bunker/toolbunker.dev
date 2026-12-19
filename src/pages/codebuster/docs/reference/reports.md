@@ -103,7 +103,7 @@ Security hotspots are review prompts, not automatically confirmed vulnerabilitie
 
 Machine envelopes are schema-versioned. Pin Code Buster in automation, reject unsupported schema versions, and review changes to the default compatibility contract before updating downstream snapshots.
 
-The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.0.2/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
+The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.1.0/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
 
 See the [1.x compatibility policy](https://github.com/tool-bunker/code-buster/blob/main/CONTRIBUTING.md#compatibility-policy-for-1x)
 for the CLI, rule ID, baseline, and report guarantees.

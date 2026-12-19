@@ -19,10 +19,20 @@ the installed version.
 | `review` | Review findings, changed lines, remediation plans, and structured actions |
 | `inspect` | Explain path classification, relationships, and dependency reachability |
 | `graph` | Dependency graph |
-| `dead` | Unreachable production code |
+| `dead` | Unreachable production code and unused dependencies in private packages |
 | `duplication` | Repeated source blocks |
 | `quality` | Quality gates, scores, complexity, hotspots, and repository structure |
 | `rules` | List rules or explain one rule's rationale and remediation |
+
+### Reviewing tests and private code
+
+Run `cb review --include-tests` to check tests for missing verification,
+weakened assertions and disabled checks. Inspect the reported test and its
+helpers before deciding whether it needs a stronger assertion.
+
+Use `cb review --advisory` to find unused private helpers, oversized
+functions and long import chains. Use `cb dead` to check whether private
+packages declare dependencies that only tests use.
 
 ### Dependency graphs
 
@@ -30,7 +40,7 @@ Use `cb graph` or `cb graph --format json` to inspect dependency labels.
 For example, a Dart import can appear as `service.dart` even when the file
 lives at `lib/service.dart`.
 
-In Code Buster 1.0.2, text and JSON include conditional Dart imports,
+Starting in Code Buster 1.0.2, text and JSON include conditional Dart imports,
 C++ system headers and `#import` directives, and JavaScript runtime imports
 such as `require('pkg')`. Dart directives no longer add a stray `;` target.
 CB skips exported string values, TypeScript type-only imports, and Python
