@@ -37,6 +37,18 @@ The `inspect` views rank neighboring code, explain reachability, and find a
 dependency route. `dead` reports production code unreachable from configured
 or inferred entry points.
 
+### Check an unused export
+
+```sh
+cb dead --only dead-export --verbose
+```
+
+Read why Code Buster flagged the symbol and which uses it may have missed.
+For a package entry point, follow the manifest link and check the reported
+import path against consumers before deleting the export. In TypeScript
+workspaces, check the linked `tsconfig.json` when a compiled path maps back
+to source. Consumers outside the workspace may still use the public API.
+
 ## Review a change
 
 ```sh

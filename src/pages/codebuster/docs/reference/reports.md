@@ -17,6 +17,8 @@ Complexity findings lead with a plain-language concern: too many decision paths,
 
 File/function length, duplicate blocks, JSON field mismatches, concentrated signs of unnecessary flexibility, and broad exception handlers also use descriptive headlines. Verbose supporting detail retains line counts and limits, duplicate fingerprints, mismatched field names, and contributing YAGNI rules. TODO marker messages remain unchanged. Human presentation does not change rule detection, finding identity, or machine-readable evidence.
 
+For unused exports, `cb dead --only dead-export --verbose` explains why the symbol was flagged and which references may be missing. JSON consumers can read the finding’s `why` field. See [Check an unused export](/codebuster/docs/guides/workflows/#check-an-unused-export).
+
 ## Machine formats
 
 - **JSON**: complete versioned report envelope.
@@ -103,7 +105,7 @@ Security hotspots are review prompts, not automatically confirmed vulnerabilitie
 
 Machine envelopes are schema-versioned. Pin Code Buster in automation, reject unsupported schema versions, and review changes to the default compatibility contract before updating downstream snapshots.
 
-The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.1.0/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
+The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.2.0/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
 
 See the [1.x compatibility policy](https://github.com/tool-bunker/code-buster/blob/main/CONTRIBUTING.md#compatibility-policy-for-1x)
 for the CLI, rule ID, baseline, and report guarantees.
