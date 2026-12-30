@@ -57,6 +57,12 @@ A finding includes a stable rule code, severity, path, one-based line range, mes
 
 JSON and NDJSON findings also expose their effective `mode`: `report` is actionable and `count` is advisory. This reflects rule and group configuration using the command's taxonomy. Severity is independent: an `error` can still be advisory, and an `info` finding can be actionable. Disabled rules do not produce findings.
 
+For `ai-model-output-to-execution`, read `code_flow` in order. When the rule
+follows a direct copy, the middle step shows where the command variable
+received the model output. The search covers the 12 lines after the
+original assignment. Review the surrounding code for validation and
+conditional assignments before acting on the finding.
+
 ## Coverage
 
 Coverage records selected production files and auxiliary categories such as tests, examples, vendored code, generated code, unsupported files, binary files, ignored paths, and unchanged files. A report's finding count is meaningful only with its coverage.
@@ -91,6 +97,10 @@ These are measurements of analyzed source, not the repository's total size. Use 
 
 The manifest records source and configuration identity, selected file counts, languages, coverage, and completion status. Processing diagnostics report recoverable and fatal analysis problems. Consumers must reject failed or untrustworthy runs rather than interpreting an absent finding as a clean result.
 
+`manifest.cache.findingsHit` is true when CB reuses the full set of findings.
+After an edit it can be false even when individual checks reuse results
+for unchanged files. Use `--no-cache` to run a fresh comparison.
+
 In Git-scoped review, `manifest.changedBase` records the resolved base commit.
 A complete report can have zero selected files if the change scope contains no
 supported sources. That is not a full scan. An invalid base or failed Git scope
@@ -105,7 +115,7 @@ Security hotspots are review prompts, not automatically confirmed vulnerabilitie
 
 Machine envelopes are schema-versioned. Pin Code Buster in automation, reject unsupported schema versions, and review changes to the default compatibility contract before updating downstream snapshots.
 
-The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.2.1/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
+The [published schemas](https://github.com/tool-bunker/code-buster/tree/v1.3.0/schemas) cover JSON reports (schema 3), source metrics (schema 1) and baseline ledgers (schema 2).
 
 See the [1.x compatibility policy](https://github.com/tool-bunker/code-buster/blob/main/CONTRIBUTING.md#compatibility-policy-for-1x)
 for the CLI, rule ID, baseline, and report guarantees.

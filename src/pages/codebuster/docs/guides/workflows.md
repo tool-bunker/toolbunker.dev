@@ -62,6 +62,15 @@ view and run manifest record what was selected and whether processing completed
 cleanly; a short report without complete coverage is not equivalent to a clean
 repository.
 
+An edit inside a function can surface a complexity finding even if the
+declaration is unchanged. For duplicate blocks, near-duplicate functions,
+repeated conditions and C# `goto` statements, the report can highlight the
+edited occurrence and list the others in `related_files`.
+
+Use `cb review --changed-base main --advisory` to include advisories.
+If adding lines pushes a file over the configured size limit, `large-file`
+can appear at line one even when the edit is at the end of the file.
+
 ## Plan remediation
 
 ```sh
